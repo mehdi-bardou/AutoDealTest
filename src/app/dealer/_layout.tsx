@@ -40,6 +40,15 @@ export default function DealerLayout() {
         }}
       />
       <Tabs.Screen
+        name="listings"
+        options={{
+          title: 'Listings',
+          tabBarIcon: ({ size, color }) => (
+            <Ionicons name="car-outline" size={size} color={typeof color === "string" ? color : "#94A3B8"} />
+          ),
+        }}
+      />
+      <Tabs.Screen
         name="messages"
         options={{
           title: 'Messages',
@@ -58,7 +67,7 @@ export default function DealerLayout() {
           ),
         }}
       />
-      {['settings', 'conversation'].map((name) => (
+      {['analytics', 'subscription', 'settings', 'conversation'].map((name) => (
         <Tabs.Screen key={name} name={name} options={{ href: null }} />
       ))}
     </Tabs>
